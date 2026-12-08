@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="sunsetSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5B4B8A"/>
+      <stop offset="0.35" stop-color="#C86FC8"/>
+      <stop offset="0.62" stop-color="#FF9A76"/>
+      <stop offset="0.75" stop-color="#FFD9A0"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8A87C"/>
+      <stop offset="0.4" stop-color="#B96FA8"/>
+      <stop offset="1" stop-color="#5B4B8A"/>
+    </linearGradient>
+    <radialGradient id="sunBall" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFF6DC"/>
+      <stop offset="0.7" stop-color="#FFD9A0"/>
+      <stop offset="1" stop-color="#FFB37A"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sunsetSky)"/>
+  <circle cx="800" cy="600" r="150" fill="url(#sunBall)"/>
+  <circle cx="800" cy="600" r="210" fill="#FFD9A0" opacity="0.25"/>
+  <g fill="#FFFFFF" opacity="0.35">
+    <ellipse cx="300" cy="200" rx="190" ry="26"/>
+    <ellipse cx="1250" cy="150" rx="220" ry="24"/>
+    <ellipse cx="900" cy="280" rx="260" ry="22"/>
+  </g>
+  <rect y="660" width="1600" height="240" fill="url(#sea)"/>
+  <g fill="#FFD9A0" opacity="0.55">
+    <rect x="700" y="680" width="200" height="6" rx="3"/>
+    <rect x="660" y="712" width="280" height="5" rx="2.5"/>
+    <rect x="720" y="742" width="160" height="4" rx="2"/>
+    <rect x="640" y="776" width="320" height="4" rx="2"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.25">
+    <rect x="200" y="700" width="120" height="3" rx="1.5"/>
+    <rect x="1180" y="724" width="150" height="3" rx="1.5"/>
+    <rect x="420" y="760" width="90" height="3" rx="1.5"/>
+    <rect x="1000" y="790" width="130" height="3" rx="1.5"/>
+  </g>
+  <path d="M0 660 Q 400 630 800 660 T 1600 650 L 1600 672 Q 1200 700 800 672 T 0 682 Z" fill="#FFE3C0" opacity="0.5"/>
+  <g fill="#3E2F63">
+    <path d="M0 900 L 0 830 Q 120 800 260 840 T 520 850 L 520 900 Z"/>
+    <path d="M1600 900 L 1600 820 Q 1450 790 1320 840 T 1080 860 L 1080 900 Z"/>
+  </g>
+</svg>

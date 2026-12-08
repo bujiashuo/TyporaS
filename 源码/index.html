@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http: file:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'"><title>TyporaS</title></head>
+<body>
+  <header id="topbar">
+    <div class="menus">
+      <button data-menu="file">文件</button><button data-menu="edit">编辑</button><button data-menu="paragraph">段落</button><button data-menu="format">格式</button><button data-menu="view">视图</button><button data-menu="theme">主题</button><button data-menu="help">帮助</button>
+    </div>
+    <span id="document-title">开始写作.md</span><span class="topmark">T</span>
+  </header>
+  <div id="workspace">
+    <aside id="sidebar">
+      <div class="side-title"><span>TyporaS</span><button data-action="new" title="新建文档">＋</button></div>
+      <div class="tabs"><button class="active" data-tab="files">文件</button><button data-tab="outline">大纲</button><button data-action="openFolder" title="打开文件夹">⌑</button></div>
+      <div id="files-panel"><div class="folder-label" id="folder-label">我的文档</div><div id="file-list"></div><button class="open-folder" data-action="openFolder">＋ 打开本地文件夹</button><div class="side-note">本地文档 · 安静写作</div></div>
+      <nav id="outline-panel" hidden aria-label="文档大纲"></nav>
+      <div class="side-bottom"><button data-action="settings" title="偏好设置">⚙</button><span>Markdown 编辑器</span><button data-action="theme" title="切换主题">◐</button></div>
+      <div id="sidebar-resizer" role="separator" aria-label="调整侧边栏宽度" aria-orientation="vertical" tabindex="0" title="拖动调整侧边栏宽度，双击恢复默认"></div>
+    </aside>
+    <main>
+      <div id="document-tabs" role="tablist" aria-label="打开的文档"></div>
+      <div id="findbar" hidden><input id="find-input" placeholder="查找文本" aria-label="查找文本"><span id="find-count"></span><button data-action="findNext">↓</button><input id="replace-input" placeholder="替换为" aria-label="替换为"><button data-action="replace">替换全部</button><button data-action="find">×</button></div>
+      <div class="document-strip"><button data-action="sidebar" title="显示或隐藏侧边栏">☷</button><span id="breadcrumb">我的文档 <i> / </i> 开始写作.md</span><button data-action="source" id="source-toggle" title="源代码模式 Ctrl+/">〈/〉</button></div>
+      <div id="quickbar" role="toolbar" aria-label="快捷格式">
+        <button data-action="undo" title="撤销">↩</button>
+        <button data-action="redo" title="重做">↪</button>
+        <span class="quick-gap"></span>
+        <button data-action="h1" title="一级标题">H1</button>
+        <button data-action="h2" title="二级标题">H2</button>
+        <button data-action="h3" title="三级标题">H3</button>
+        <button data-action="paragraph" title="正文">正文</button>
+        <span class="quick-gap"></span>
+        <button data-action="bold" class="fmt-b" title="加粗">B</button>
+        <button data-action="italic" class="fmt-i" title="斜体">I</button>
+        <button data-action="underline" class="fmt-u" title="下划线">U</button>
+        <button data-action="strike" class="fmt-s" title="删除线">S</button>
+        <button data-action="highlight" title="高亮"><span class="fmt-h">高亮</span></button>
+        <span class="quick-gap"></span>
+        <button data-action="paint" title="格式刷：记下当前格式，再到目标文字上松开鼠标">格式刷</button>
+        <button data-action="clearFormat" title="清除格式">清除格式</button>
+        <span class="quick-gap"></span>
+        <button data-action="quote" title="引用：选中已引用的内容再点一次即可取消">引用</button>
+        <button data-action="bullet" title="无序列表">· 列表</button>
+        <button data-action="ordered" title="有序列表">1. 列表</button>
+        <button data-action="task" title="任务列表">任务列表</button>
+        <button data-action="code" title="代码块">代码</button>
+        <button data-action="table" title="插入表格：先选几行几列">表格</button>
+        <button data-action="emoji" title="表情">😊 表情</button>
+        <span class="quick-gap"></span>
+        <button data-action="image" title="图片">图片</button>
+        <button data-action="hr" title="分割线">分割线</button>
+        <button data-action="link" title="链接">链接</button>
+      </div>
+      <div id="emoji-panel" hidden></div>
+      <div id="table-picker" hidden role="dialog" aria-label="插入表格">
+        <div id="table-grid"></div>
+        <div class="table-picker-foot">
+          <span id="table-picker-count">2 行 × 3 列</span>
+          <label><input id="table-header" type="checkbox" checked>首行作表头</label>
+        </div>
+      </div>
+      <div id="table-tools" hidden aria-label="表格操作"><span>表格</span><button data-action="addRowToUp">上方＋行</button><button data-action="addRowToDown">下方＋行</button><button data-action="removeRow">删除行</button><button data-action="addColumnToLeft">左侧＋列</button><button data-action="addColumnToRight">右侧＋列</button><button data-action="removeColumn">删除列</button><button data-menu="table">移动 / 对齐…</button></div>
+      <div id="editor"></div>
+      <details id="footnote-panel" open hidden><summary>脚注</summary><div id="footnote-list"></div></details>
+      <footer><div><button data-action="sidebar" title="侧边栏">◫</button><button data-action="source" title="源代码模式">〈/〉</button><span id="save-status">已就绪</span></div><div><button data-action="focus" id="focus-toggle">专注模式</button><span id="word-count">0 字</span><span class="encoding">UTF-8</span><button data-action="outline" title="文档大纲">☰</button></div></footer>
+    </main>
+  </div>
+  <div id="dropdown" hidden></div><div id="toast" role="status" hidden></div>
+  <dialog id="settings"><form method="dialog"><div class="dialog-heading">偏好设置<button value="close">×</button></div><label>正文字号 <select id="font-size"><option value="16">16 px</option><option value="18" selected>18 px</option><option value="20">20 px</option><option value="22">22 px</option></select></label><label>编辑区宽度 <select id="page-width"><option value="auto" selected>随窗口调整</option><option value="full">填满可用宽度</option><option value="720">720 px</option><option value="820">820 px</option><option value="960">960 px</option></select></label><label>停笔后自动保存到文件 <input id="auto-save" type="checkbox" checked></label><p>已有路径的文档停笔 1.5 秒后保存。未命名文档保留本机草稿，首次请按 Ctrl+S 选择位置。</p><button class="primary" value="close">完成</button></form></dialog>
+  <dialog id="insert-dialog"><form id="insert-form"><div class="dialog-heading"><span id="insert-heading">插入链接</span><button type="button" data-action="closeInsert">×</button></div><label>显示文字 <input id="insert-text" placeholder="链接文字"></label><label>地址 <input id="insert-url" type="url" placeholder="https://example.com" required></label><button type="button" id="local-image" data-action="localImage" hidden>选择本地图片…</button><button class="primary" type="submit">插入</button></form></dialog>
+  <input type="file" id="browser-file" accept=".md,.markdown,.txt" multiple hidden><input type="file" id="image-file" accept="image/png,image/jpeg,image/gif,image/webp" hidden><input type="file" id="theme-file" accept=".css,text/css" hidden>
+  <dialog id="footnote-dialog"><form id="footnote-form"><div class="dialog-heading"><span id="footnote-heading">插入脚注</span><button type="button" data-action="closeFootnote">×</button></div><label>编号 <input id="footnote-id" required></label><label class="stacked">脚注内容（支持 Markdown）<textarea id="footnote-content" rows="7" required></textarea></label><button class="primary" type="submit">确定</button></form></dialog>
+  <dialog id="image-settings"><div class="dialog-heading">图片路径管理<button data-action="closeImageSettings">×</button></div><label>插入本地图片 <select id="image-mode"><option value="copy">复制图片，保存相对路径</option><option value="embed">嵌入 Markdown 文件</option></select></label><label class="stacked">图片文件夹名称<input id="image-folder" placeholder="留空：文档同名.assets"></label><p>默认以 Markdown 所在目录解析相对路径。移动文档时，请一起移动资源文件夹。未命名文档中的图片暂时嵌入。</p><div class="dialog-actions"><button data-action="imageRoot">设置图片根目录…</button><button data-action="resetImageRoot">恢复默认目录</button></div><p id="image-root-label">使用 Markdown 所在目录</p><div class="dialog-actions"><button data-action="revealImages">打开图片目录</button><button data-action="convertImages">将嵌入图片转为相对路径</button></div></dialog>
+  <dialog id="close-tab-dialog"><form method="dialog"><div class="dialog-heading">保存更改？</div><p><span id="close-tab-name"></span> 尚未保存。</p><div class="dialog-actions"><button value="cancel">取消</button><button value="discard">不保存并关闭</button><button value="save" class="primary">保存并关闭</button></div></form></dialog>
+  <script type="module" src="/src/app.js"></script>
+</body></html>

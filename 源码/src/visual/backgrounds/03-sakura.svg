@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="sakuraSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE9F0"/>
+      <stop offset="0.5" stop-color="#FFC9D9"/>
+      <stop offset="1" stop-color="#F7A8C0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sakuraSky)"/>
+  <circle cx="420" cy="240" r="90" fill="#FFFFFF" opacity="0.55"/>
+  <g fill="#FFFFFF" opacity="0.7">
+    <ellipse cx="1150" cy="180" rx="170" ry="40"/>
+    <ellipse cx="1230" cy="150" rx="110" ry="30"/>
+  </g>
+  <path d="M0 700 Q 400 620 800 700 T 1600 680 L 1600 900 L 0 900 Z" fill="#E58BAE" opacity="0.6"/>
+  <path d="M1180 900 L 1180 380 Q 1420 420 1480 640 L 1560 900 Z" fill="#8C5A74"/>
+  <path d="M1180 520 Q 980 480 900 620 L 940 660 Q 1060 580 1180 600 Z" fill="#8C5A74"/>
+  <g fill="#F7C6D6">
+    <circle cx="1240" cy="420" r="26"/><circle cx="1300" cy="470" r="22"/>
+    <circle cx="1200" cy="500" r="24"/><circle cx="1360" cy="540" r="20"/>
+    <circle cx="1260" cy="580" r="23"/><circle cx="1420" cy="620" r="21"/>
+    <circle cx="1000" cy="560" r="20"/><circle cx="1060" cy="610" r="18"/>
+  </g>
+  <g fill="#FFB3C9" opacity="0.9">
+    <ellipse cx="300" cy="200" rx="10" ry="6" transform="rotate(-24 300 200)"/>
+    <ellipse cx="520" cy="320" rx="9" ry="5" transform="rotate(18 520 320)"/>
+    <ellipse cx="760" cy="180" rx="11" ry="6" transform="rotate(-40 760 180)"/>
+    <ellipse cx="980" cy="300" rx="8" ry="5" transform="rotate(30 980 300)"/>
+    <ellipse cx="1400" cy="260" rx="10" ry="6" transform="rotate(-15 1400 260)"/>
+    <ellipse cx="180" cy="420" rx="9" ry="5" transform="rotate(22 180 420)"/>
+    <ellipse cx="640" cy="480" rx="10" ry="6" transform="rotate(-32 640 480)"/>
+    <ellipse cx="1120" cy="420" rx="8" ry="5" transform="rotate(12 1120 420)"/>
+    <ellipse cx="880" cy="560" rx="9" ry="5" transform="rotate(-20 880 560)"/>
+    <ellipse cx="420" cy="620" rx="10" ry="6" transform="rotate(28 420 620)"/>
+  </g>
+</svg>

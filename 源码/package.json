@@ -1,0 +1,32 @@
+{
+  "name": "typoras",
+  "version": "0.2.4",
+  "private": true,
+  "description": "Independent local Markdown desktop editor",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "test": "node --test tests/*.test.cjs",
+    "test:desktop": "node tests/desktop-smoke.cjs",
+    "package": "npm run build && electron-builder --win --x64 --dir --config electron-builder.yml --config.electronDist=node_modules/electron/dist",
+    "installer": "npm run build && electron-builder --win nsis --x64 --config electron-builder.yml --config.electronDist=node_modules/electron/dist",
+    "test:file-open": "node tests/default-open.cjs",
+    "test:features": "node tests/features.cjs",
+    "test:layout": "node tests/layout-selection.cjs"
+  },
+  "dependencies": {
+    "@toast-ui/editor": "3.2.2",
+    "dompurify": "3.2.7",
+    "prosemirror-history": "1.5.1"
+  },
+  "devDependencies": {
+    "@electron/packager": "18.3.6",
+    "@playwright/test": "1.56.1",
+    "electron": "38.2.0",
+    "electron-builder": "^26.0.12",
+    "vite": "6.1.0"
+  },
+  "productName": "TyporaS"
+}

@@ -1,0 +1,11 @@
+# Publish only the source tree and the Windows installer.
+/*
+!.gitignore
+!/源码/
+!/安装包/
+
+/安装包/*
+!/安装包/TyporaS-0.2.4/
+
+/安装包/TyporaS-0.2.4/*
+!/安装包/TyporaS-0.2.4/TyporaS-Setup-0.2.4-x64.exe

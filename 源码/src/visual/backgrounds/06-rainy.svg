@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="rainBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A8B8CC"/>
+      <stop offset="0.55" stop-color="#8496AC"/>
+      <stop offset="1" stop-color="#6A7E94"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#rainBg)"/>
+  <g opacity="0.4" fill="#FFF4DC">
+    <circle cx="240" cy="240" r="60"/>
+    <circle cx="380" cy="180" r="44"/>
+    <circle cx="1240" cy="300" r="70"/>
+    <circle cx="1400" cy="220" r="40"/>
+    <circle cx="700" cy="160" r="36"/>
+  </g>
+  <g stroke="#D8E4F0" stroke-width="2" opacity="0.28">
+    <line x1="100" y1="0" x2="40" y2="520"/>
+    <line x1="260" y1="0" x2="200" y2="560"/>
+    <line x1="420" y1="0" x2="360" y2="480"/>
+    <line x1="580" y1="0" x2="520" y2="600"/>
+    <line x1="740" y1="0" x2="680" y2="500"/>
+    <line x1="900" y1="0" x2="840" y2="540"/>
+    <line x1="1060" y1="0" x2="1000" y2="480"/>
+    <line x1="1220" y1="0" x2="1160" y2="580"/>
+    <line x1="1380" y1="0" x2="1320" y2="500"/>
+    <line x1="1540" y1="0" x2="1480" y2="520"/>
+  </g>
+  <g stroke="#E8F0F8" stroke-width="3" opacity="0.4">
+    <line x1="180" y1="60" x2="140" y2="300"/>
+    <line x1="500" y1="120" x2="460" y2="340"/>
+    <line x1="860" y1="40" x2="820" y2="280"/>
+    <line x1="1180" y1="140" x2="1140" y2="360"/>
+    <line x1="1460" y1="80" x2="1420" y2="300"/>
+  </g>
+  <g fill="#4A5A70">
+    <rect x="0" y="780" width="1600" height="120"/>
+    <rect x="0" y="762" width="1600" height="22" rx="11"/>
+  </g>
+  <g fill="#FFF4DC" opacity="0.3">
+    <ellipse cx="320" cy="812" rx="90" ry="12"/>
+    <ellipse cx="1280" cy="804" rx="110" ry="14"/>
+    <ellipse cx="800" cy="830" rx="70" ry="10"/>
+  </g>
+  <g stroke="#4A5A70" stroke-width="18">
+    <line x1="0" y1="0" x2="0" y2="900"/>
+    <line x1="1600" y1="0" x2="1600" y2="900"/>
+  </g>
+</svg>

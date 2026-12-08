@@ -1,0 +1,49 @@
+appId: com.typoras.editor
+productName: TyporaS
+artifactName: TyporaS-Setup-${version}-${arch}.${ext}
+directories:
+  output: ../安装包/TyporaS-0.2.4
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  signAndEditExecutable: true
+  icon: icons/app-icon.ico
+nsis:
+  include: installer.nsh
+  installerIcon: icons/app-icon.ico
+  uninstallerIcon: icons/app-icon.ico
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: TyporaS
+  uninstallDisplayName: TyporaS
+  installerLanguages:
+    - zh_CN
+    - en_US
+  language: 2052
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+
+fileAssociations:
+  - ext: md
+    name: TyporaS.Markdown
+    description: Markdown 文档
+    role: Editor
+  - ext: markdown
+    name: TyporaS.Markdown
+    description: Markdown 文档
+    role: Editor
+
+files:
+  - icons/**/*
+  - dist/**/*
+  - main.cjs
+  - preload.cjs
+  - desktop-files.cjs
+  - markdown-assets.cjs
+  - package.json
