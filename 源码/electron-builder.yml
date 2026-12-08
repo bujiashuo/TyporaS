@@ -2,7 +2,7 @@ appId: com.typoras.editor
 productName: TyporaS
 artifactName: TyporaS-Setup-${version}-${arch}.${ext}
 directories:
-  output: ../安装包/TyporaS-0.2.4
+  output: ../安装包/TyporaS-0.2.5
 win:
   target:
     - target: nsis

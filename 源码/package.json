@@ -1,6 +1,6 @@
 {
   "name": "typoras",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "private": true,
   "description": "Independent local Markdown desktop editor",
   "main": "main.cjs",
@@ -18,7 +18,9 @@
   },
   "dependencies": {
     "@toast-ui/editor": "3.2.2",
+    "@viz-js/viz": "^3.31.0",
     "dompurify": "3.2.7",
+    "mermaid": "^11.17.2",
     "prosemirror-history": "1.5.1"
   },
   "devDependencies": {

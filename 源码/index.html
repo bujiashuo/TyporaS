@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http: file:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'"><title>TyporaS</title></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http: file:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'"><title>TyporaS</title></head>
 <body>
   <header id="topbar">
     <div class="menus">
@@ -44,6 +44,10 @@
         <button data-action="ordered" title="有序列表">1. 列表</button>
         <button data-action="task" title="任务列表">任务列表</button>
         <button data-action="code" title="代码块">代码</button>
+        <button data-action="flowchart" title="插入 Mermaid 流程图">流程图</button>
+        <button data-action="sequence" title="插入 Mermaid 时序图">时序图</button>
+        <button data-action="dot" title="插入 Graphviz 关系图，语法是 DOT">关系图</button>
+        <button data-action="xychart" title="插入 Mermaid 图表，语法是 xychart-beta">图表</button>
         <button data-action="table" title="插入表格：先选几行几列">表格</button>
         <button data-action="emoji" title="表情">😊 表情</button>
         <span class="quick-gap"></span>

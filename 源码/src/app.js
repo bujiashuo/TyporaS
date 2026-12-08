@@ -6,6 +6,9 @@ import './style.css';
 import { welcome, wordStats, headings, basename, replaceAllLiteral } from './document.js';
 import { splitFootnotes, joinFootnotes, noteDefinition, renderMarkdown, withFootnotes } from './footnotes.js';
 import { featuresPlugin } from './editor-features.js';
+import { CLASS_DIAGRAM, DOT, FLOWCHART, GANTT, MINDMAP, PIE, SEQUENCE, STATE, XYCHART } from './diagrams.js';
+import { embedMermaid, refreshMermaidTheme } from './mermaid-render.js';
+import { buildMermaidInsert } from './mermaid-view.js';
 import { syncIllusion } from './visual/illusion.js';
 import assets from '../markdown-assets.cjs';
 const $ = selector => document.querySelector(selector), desktop = window.desktop;
@@ -84,6 +87,7 @@ function setTheme(value) {
   } else if (theme !== 'github') document.body.classList.add(`theme-${theme}`);
   storage.set('typora-theme', theme);
   syncIllusion(theme === 'illusion-day' ? 'day' : theme === 'illusion-night' ? 'night' : null);
+  refreshMermaidTheme();
 }
 setTheme(theme);
 function preference(id, fallback, apply) { const input = $(`#${id}`); const value = storage.get(id, fallback); if (input.type === 'checkbox') input.checked = Boolean(value); else input.value = String(value); apply(value); input.onchange = () => { const value = input.type === 'checkbox' ? input.checked : input.value; storage.set(id, value); apply(value); }; }
@@ -418,8 +422,9 @@ function download(name, content, type) { const url = URL.createObjectURL(new Blo
 async function exportDocument() {
   const tab = current, root = document.createElement('div'); root.innerHTML = tab.editor.getHTML();
   for (const image of root.querySelectorAll('img')) { const url = image.getAttribute('src'); if (url && !/^(https?:|data:)/i.test(url)) image.src = await resolveImage(tab, url); }
+  await embedMermaid(root);
   const title = tab.name.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: https: http:"><title>${title}</title><style>body{font:17px/1.85 'Segoe UI','Microsoft YaHei',sans-serif;color:#222;max-width:1000px;margin:50px auto;padding:0 35px}h1{font-size:2em}h2{border-bottom:1px solid #ddd;padding-bottom:8px}pre,code{background:#f5f5f5;color:#222;border-radius:4px}pre{padding:18px;white-space:pre-wrap}blockquote{border-left:4px solid #ccc;padding-left:20px;color:#777}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:8px}img{max-width:100%}a{color:#517c9a}u{text-decoration:underline}mark{background:#ffe58f}.footnotes{font-size:.9em}@page{size:A4;margin:18mm}@media print{body{margin:0;padding:0}}</style></head><body>${DOMPurify.sanitize(root.innerHTML)}</body></html>`;
+  return `<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data: https: http:"><title>${title}</title><style>body{font:17px/1.85 'Segoe UI','Microsoft YaHei',sans-serif;color:#222;max-width:1000px;margin:50px auto;padding:0 35px}h1{font-size:2em}h2{border-bottom:1px solid #ddd;padding-bottom:8px}pre,code{background:#f5f5f5;color:#222;border-radius:4px}pre{padding:18px;white-space:pre-wrap}blockquote{border-left:4px solid #ccc;padding-left:20px;color:#777}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:8px}img,.mermaid-export svg{max-width:100%;height:auto}.mermaid-export{margin:18px 0;overflow-x:auto}a{color:#517c9a}u{text-decoration:underline}mark{background:#ffe58f}.footnotes{font-size:.9em}@page{size:A4;margin:18mm}@media print{body{margin:0;padding:0}}</style></head><body>${DOMPurify.sanitize(root.innerHTML)}</body></html>`;
 }
 function showInsert(image) { insertImage = image; insertTarget = { tab: current, selection: editor.getSelection() }; $('#insert-heading').textContent = image ? '插入图片' : '插入链接'; $('#insert-text').value = ''; $('#insert-url').value = ''; $('#insert-url').type = image ? 'text' : 'url'; $('#insert-url').placeholder = image ? 'https://… 或相对图片路径' : 'https://example.com'; $('#local-image').hidden = !image; $('#insert-dialog').showModal(); }
 function restoreInsertTarget() { if (insertTarget?.tab && tabs.includes(insertTarget.tab)) { if (current !== insertTarget.tab) activate(insertTarget.tab); editor.setSelection(...insertTarget.selection); } }
@@ -497,6 +502,15 @@ const actions = {
   h1: () => editor.exec('heading', { level: 1 }), h2: () => editor.exec('heading', { level: 2 }), h3: () => editor.exec('heading', { level: 3 }),
   quote: () => editor.exec('blockQuote'), bullet: () => editor.exec('bulletList'), ordered: () => editor.exec('orderedList'), task: () => editor.exec('taskList'),
   code: () => editor.exec('codeBlock'),
+  flowchart: () => insertDiagram(FLOWCHART),
+  sequence: () => insertDiagram(SEQUENCE),
+  classDiagram: () => insertDiagram(CLASS_DIAGRAM),
+  stateDiagram: () => insertDiagram(STATE),
+  gantt: () => insertDiagram(GANTT),
+  pie: () => insertDiagram(PIE),
+  mindmap: () => insertDiagram(MINDMAP),
+  dot: () => insertDiagram(DOT, 'dot'),
+  xychart: () => insertDiagram(XYCHART),
   table() {
     $('#emoji-panel').hidden = true;
     if (!$('#table-picker').hidden) { tablePickerToken++; $('#table-picker').hidden = true; return; }
@@ -511,8 +525,26 @@ const actions = {
   async imageRoot() { if (!desktop || !current.path) return notify('请先保存文档'); const tab = current, root = await desktop.chooseImageRoot(tab.path); if (root) { tab.imageRoot = root; if (tab === current) { $('#image-root-label').textContent = root; refreshImages(); } } },
   async resetImageRoot() { if (!desktop || !current.path) return; await desktop.resetImageRoot(current.path); current.imageRoot = null; $('#image-root-label').textContent = '使用 Markdown 所在目录'; refreshImages(); },
   revealImages: () => current.path ? desktop?.revealImages(current.path) : notify('请先保存文档'), convertImages: convertEmbeddedImages,
-  help: () => notify('Ctrl+S 保存 · Ctrl+Tab 切换标签 · Ctrl+W 关闭标签 · Ctrl+/ 源码 · 图片和脚注在“格式”菜单'),
+  help: () => notify('Ctrl+S 保存 · Ctrl+Tab 切换标签 · Ctrl+W 关闭标签 · Ctrl+/ 源码 · 段落菜单可插入流程图、时序图和关系图，点击图形可改源码'),
 };
+function insertDiagram(body, language = 'mermaid') {
+  const source = String(body || '').replace(/\r\n/g, '\n').trim();
+  if (!source) return;
+  const fence = language === 'dot' || language === 'graphviz' ? 'dot' : 'mermaid';
+  if (editor.isMarkdownMode()) {
+    const [cursor] = editor.getSelection();
+    const line = editor.getMarkdown().split('\n')[cursor[0] - 1] || '';
+    const lead = cursor[1] === 1 || !line.trim() ? '' : '\n\n';
+    editor.insertText(`${lead}\`\`\`${fence}\n${source}\n\`\`\`\n`);
+    editor.focus();
+    return;
+  }
+  const view = wysiwygView();
+  const tr = view && buildMermaidInsert(view.state, source, fence);
+  if (!tr) return notify('请把光标放在正文段落里，再插入图形');
+  try { view.dispatch(tr); } catch { return notify('请把光标放在正文段落里，再插入图形'); }
+  view.focus();
+}
 function refreshImages() { const selection = editor.getSelection(); loading = true; editor.setMarkdown(editor.getMarkdown(), false); loading = false; try { editor.setSelection(...selection); } catch {} renderNotes(); }
 for (const command of ['addRowToUp', 'addRowToDown', 'removeRow', 'addColumnToLeft', 'addColumnToRight', 'removeColumn', 'moveRowUp', 'moveRowDown', 'moveColumnLeft', 'moveColumnRight', 'removeTable']) actions[command] = () => tableCommand(command);
 for (const align of ['left', 'center', 'right']) actions[`align-${align}`] = () => tableCommand('alignColumn', { align });
@@ -535,7 +567,7 @@ async function run(action) { $('#dropdown').hidden = true; try { if (String(acti
 const menus = {
   file: [['新建文档','new','Ctrl+N'],['打开…','open','Ctrl+O'],['打开文件夹…','openFolder'],['关闭当前标签页','closeTab','Ctrl+W'],[],['保存','save','Ctrl+S'],['另存为…','saveAs','Ctrl+Shift+S'],['保存全部','saveAll','Ctrl+Alt+S'],[],['导出 HTML…','exportHTML'],['导出 PDF…','exportPDF']],
   edit: [['撤销','undo','Ctrl+Z'],['重做','redo','Ctrl+Shift+Z'],[],['查找和替换','find','Ctrl+F'],['偏好设置','settings']],
-  paragraph: [['一级标题','h1'],['二级标题','h2'],['三级标题','h3'],[],['引用','quote'],['无序列表','bullet'],['有序列表','ordered'],['任务列表','task'],[],['代码块','code'],['表格','table'],['插入脚注…','footnote'],['水平分割线','hr']],
+  paragraph: [['一级标题','h1'],['二级标题','h2'],['三级标题','h3'],[],['引用','quote'],['无序列表','bullet'],['有序列表','ordered'],['任务列表','task'],[],['代码块','code'],['流程图','flowchart'],['时序图','sequence'],['类图','classDiagram'],['状态图','stateDiagram'],['甘特图','gantt'],['饼图','pie'],['思维导图','mindmap'],['关系图','dot'],['图表','xychart'],['表格','table'],['插入脚注…','footnote'],['水平分割线','hr']],
   format: [['加粗','bold','Ctrl+B'],['斜体','italic','Ctrl+I'],['下划线','underline'],['删除线','strike'],['高亮','highlight'],['清除格式','clearFormat'],[],['插入链接','link','Ctrl+K'],['插入图片','image'],['图片路径管理…','imageSettings'],['插入脚注…','footnote']],
   table: [['上方插入行','addRowToUp'],['下方插入行','addRowToDown'],['删除行','removeRow'],['左侧插入列','addColumnToLeft'],['右侧插入列','addColumnToRight'],['删除列','removeColumn'],[],['上移当前行','moveRowUp'],['下移当前行','moveRowDown'],['左移当前列','moveColumnLeft'],['右移当前列','moveColumnRight'],[],['列左对齐','align-left'],['列居中','align-center'],['列右对齐','align-right'],['删除整个表格','removeTable']],
   view: [['源代码模式','source','Ctrl+/'],['专注模式','focus','F8'],['打字机模式','typewriter','F9'],[],['显示 / 隐藏侧边栏','sidebar','Ctrl+Shift+L'],['文档大纲','outline']],

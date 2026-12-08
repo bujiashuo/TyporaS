@@ -1,6 +1,7 @@
 import { closeHistory } from 'prosemirror-history';
 import { toggleMark, wrapIn } from 'prosemirror-commands';
 import { liftTarget } from 'prosemirror-transform';
+import { codeBlockNodeView, syncMermaidFocus } from './mermaid-view.js';
 
 function imageMarkdown(node) {
   return `![${node.attrs.altText || ''}](${node.attrs.imageUrl || ''})`;
@@ -224,9 +225,13 @@ export function featuresPlugin(tab, resolveImage) {
           update(next) { if (next.type !== current.type) return false; current = next; refresh(); return true; },
           destroy() { alive = false; dom.removeEventListener('mousedown', choose); },
         };
-      } },
+      }, codeBlock: codeBlockNodeView },
       wysiwygPlugins: [() => new Plugin({
-        view(editorView) { allowImageSelection(editorView); return {}; },
+        view(editorView) {
+          allowImageSelection(editorView);
+          queueMicrotask(() => syncMermaidFocus(editorView));
+          return { update(next) { syncMermaidFocus(next); } };
+        },
         props: {
           clipboardTextSerializer(slice) {
             let hasImage = false;

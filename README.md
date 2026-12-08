@@ -6,7 +6,7 @@ TyporaS 是一个免费的本地 Markdown 编辑器，给已经习惯「写下�
 
 Typora 取消了左右分栏的预览窗：敲下 `##`，符号淡出，页面上留下一个标题。TyporaS 保留了这种手感，并补上日常写作里反复碰到的几件小事：一个窗口里同时打开多份文档、在文件夹里右键新建 Markdown、表格不用手数列分隔线、图片跟着文档走。
 
-当前版本 **0.2.4**，Windows 安装包约 86 MB。更完整的介绍见 [《好用的 md 文件编辑器——TyporaS 与 Typora》](https://mp.weixin.qq.com/s/1jjKHSqPY10NoKzDlmTSZA)。
+当前版本 **0.2.5**，Windows 安装包约 114 MB。更完整的介绍见 [《好用的 md 文件编辑器——TyporaS 与 Typora》](https://mp.weixin.qq.com/s/1jjKHSqPY10NoKzDlmTSZA)。
 
 ## 它是什么
 
@@ -16,7 +16,7 @@ TyporaS 不是 Typora 的插件、主题或破解版。它用 Electron 和 TOAST
 
 ## 安装
 
-1. 下载 [TyporaS-Setup-0.2.4-x64.exe](安装包/TyporaS-0.2.4/TyporaS-Setup-0.2.4-x64.exe)。
+1. 下载 [TyporaS-Setup-0.2.5-x64.exe](https://github.com/bujiashuo/TyporaS/releases/download/v0.2.5/TyporaS-Setup-0.2.5-x64.exe)。
 2. 按中文安装向导选择位置。建议单独放一个目录，和已经安装的 Typora 分开。
 3. 从桌面或开始菜单打开。卸载走 Windows 的「应用」列表，本机草稿会保留。
 
@@ -65,6 +65,8 @@ TyporaS 不是 Typora 的插件、主题或破解版。它用 Electron 和 TOAST
 
 点中任意单元格后，编辑区上方会出现表格工具：上下插入行、左右插入列、删除行或列，以及移动、对齐和删除整张表。表头固定在顶部。含有合并单元格的表格不能移动行列。
 
+快捷栏和「段落」菜单可以插入 Mermaid 流程图、时序图、`xychart-beta` 图表，以及 Graphviz 关系图。「段落」菜单里还有类图、状态图、甘特图、饼图和思维导图。这些都写在标准代码块里：Mermaid 用 mermaid，关系图用 dot。可视化模式直接显示图形，点击图形可以改源码。写成同一种代码块的其它 Mermaid 图也会画出来。导出 HTML 和 PDF 时带上图形。Graphviz 只在文档里出现关系图时才加载。
+
 在「格式」菜单里插入脚注后，正文出现上标编号，页面底部汇总成脚注面板，点编号就能改内容。脚注内部同样可以写 Markdown。导出 HTML 和 PDF 时，编号和回链会保留。
 
 ## 图片
@@ -102,7 +104,7 @@ TyporaS 不是 Typora 的插件、主题或破解版。它用 Electron 和 TOAST
 
 ## 和 Typora 的差别
 
-| 对比项 | Typora | TyporaS 0.2.4 |
+| 对比项 | Typora | TyporaS 0.2.5 |
 | --- | --- | --- |
 | 价格 | 付费授权 | 免费，无激活 |
 | 多文件 | 一个窗口一份文件 | 多标签，各自记住撤销和滚动位置 |
@@ -110,7 +112,8 @@ TyporaS 不是 Typora 的插件、主题或破解版。它用 Electron 和 TOAST
 | 表格 | 主要手写语法 | 网格插入，单元格工具栏 |
 | 图片 | 可配置，步骤较多 | 默认放在同名 `.assets`，也可嵌入文件 |
 | 自动保存 | 有 | 有，并在外部修改冲突时停止覆盖 |
-| 公式、Mermaid | 支持 | 暂不支持 |
+| 公式 | 支持 | 暂不支持 |
+| Mermaid、Graphviz | 支持 | 流程图、时序图、类图、状态图、甘特图、饼图、思维导图、`xychart-beta`，以及 DOT 关系图 |
 | 主题 | 可导入自定义 CSS | 五套内置，也可导入 CSS |
 | Word 导出 | 经 Pandoc | 暂不支持 |
 

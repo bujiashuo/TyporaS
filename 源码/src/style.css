@@ -71,6 +71,17 @@ body.format-painting .toastui-editor-ww-container .ProseMirror{cursor:copy}
 .toastui-editor-contents u,.toastui-editor-ww-container .ProseMirror u{text-decoration:underline}
 .toastui-editor-contents mark,.toastui-editor-ww-container .ProseMirror mark{background:#ffe58f;color:inherit;border-radius:2px}
 .theme-night .toastui-editor-contents mark,.theme-night .toastui-editor-ww-container .ProseMirror mark{background:#6b5a1e}
+.toastui-editor-contents .toastui-editor-ww-code-block::after{z-index:2}
+.mermaid-frame{margin:4px 0 8px;padding:28px 12px 12px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--paper) 86%,var(--side));overflow-x:auto}
+.mermaid-caption,.mermaid-hint{margin:0;color:var(--muted);font-size:12px}
+.mermaid-hint{margin-top:8px}
+.mermaid-error{margin:8px 0 0;color:#b42318;font-size:13px;white-space:pre-wrap}
+.theme-night .mermaid-error{color:#ffb4ab}
+.mermaid-canvas svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.mermaid-block:not(.mermaid-editing):not(.mermaid-invalid)>pre{position:absolute!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;border:0!important}
+.mermaid-block:not(.mermaid-editing) .mermaid-frame{cursor:pointer}
+body.theme-illusion .mermaid-frame{background:rgba(255,252,250,.86)}
+body.theme-illusion-night .mermaid-frame{background:rgba(22,20,28,.86)}
 
 /* 幻梦：底图与粒子在界面之下，文字落在半透明玻璃上。 */
 .bg-stage{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
