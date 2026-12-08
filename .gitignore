@@ -1,6 +1,7 @@
 # Publish only the source tree and the Windows installer.
 /*
 !.gitignore
+!/README.md
 !/源码/
 !/安装包/
 
