@@ -57,6 +57,27 @@ const path = require('node:path');
     await page.locator('#dropdown button').filter({ hasText: '导出 PDF' }).click();
     await page.waitForFunction(() => document.querySelector('#toast').textContent === 'PDF 导出成功');
     assert.equal((await fs.readFile(pdfPath)).subarray(0, 4).toString(), '%PDF');
+    const diagram = '# 图表导出\n\n![点](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==)\n\n```flowchart\nflowchart TD\n  A["第一行<br/>第二行"] --> B[结束]\n  classDef done fill:#efe,stroke:#393\n  class B done\n```\n';
+    await page.evaluate(source => window.editor.setMarkdown(source, false), diagram);
+    await page.waitForFunction(() => {
+      const html = [...document.querySelectorAll('.mermaid-canvas')].map(node => node.innerHTML).join('\n');
+      return html.includes('第一行') && /<br[\s/>]/i.test(html);
+    });
+    const diagramHtml = path.join(output, 'diagram.html');
+    const diagramPdf = path.join(output, 'diagram.pdf');
+    await app.evaluate(({ dialog }, destination) => { dialog.showSaveDialog = async () => ({ canceled: false, filePath: destination }); }, diagramHtml);
+    await page.locator('[data-menu="file"]').click();
+    await page.locator('#dropdown button').filter({ hasText: '导出 HTML' }).click();
+    await page.waitForFunction(() => document.querySelector('#toast').textContent === 'HTML 导出成功');
+    const exported = await fs.readFile(diagramHtml, 'utf8');
+    assert.match(exported, /第一行/);
+    assert.match(exported, /<foreignObject/i);
+    assert.match(exported, /<br\s*\/?>/i);
+    await app.evaluate(({ dialog }, destination) => { dialog.showSaveDialog = async () => ({ canceled: false, filePath: destination }); }, diagramPdf);
+    await page.locator('[data-menu="file"]').click();
+    await page.locator('#dropdown button').filter({ hasText: '导出 PDF' }).click();
+    await page.waitForFunction(() => document.querySelector('#toast').textContent === 'PDF 导出成功');
+    assert.equal((await fs.readFile(diagramPdf)).subarray(0, 4).toString(), '%PDF');
     await page.locator('[data-action="source"]').first().click();
     await page.locator('[data-menu="format"]').click();
     await page.locator('#dropdown button').filter({ hasText: '插入链接' }).click();
@@ -74,8 +95,16 @@ const path = require('node:path');
     await page.screenshot({ path: path.join(output, 'editor-night.png') });
     await page.evaluate(() => window.editor.setMarkdown('# 注入检查\n\n<img src=x onerror="window.__xss=1"><script>window.__xss=1</script>', false));
     assert.equal(await page.evaluate(() => window.__xss), undefined);
+    await page.evaluate(() => window.editor.setMarkdown('# 导出失败测试\n\n没有图片\n', false));
+    await app.evaluate(({ dialog }) => { dialog.showSaveDialog = async () => { throw new Error('模拟导出失败'); }; });
+    await page.locator('[data-menu="file"]').click();
+    await page.locator('#dropdown button').filter({ hasText: '导出 PDF' }).click();
+    await page.waitForFunction(() => {
+      const text = document.querySelector('#toast')?.textContent || '';
+      return text.includes('导出失败') && text.includes('模拟导出失败');
+    });
     assert.deepEqual(errors, []);
-    console.log('PASS: desktop boot, WYSIWYG, outline, source mode, replace, save/open roundtrip, unsaved confirmation, HTML/PDF export, link insertion, folder list, theme, sanitization');
+    console.log('PASS: desktop boot, WYSIWYG, outline, source mode, replace, save/open roundtrip, unsaved confirmation, HTML/PDF export, flowchart labels, link insertion, folder list, theme, sanitization, export error');
   } catch(error) { if (page) await page.screenshot({ path: path.join(output, 'failure.png') }); throw error; }
   finally { await app.evaluate(({ app }) => app.exit(0)); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -1,5 +1,6 @@
 const { app, BrowserWindow, Menu, dialog, ipcMain, shell, clipboard, nativeImage } = require('electron');
 const fs = require('node:fs/promises');
+const os = require('node:os');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 
@@ -180,12 +181,19 @@ handle('exportPDF', async ({ html, name } = {}) => {
   const printWindow = new BrowserWindow({ show: false, webPreferences: {
     sandbox: true, contextIsolation: true, nodeIntegration: false, javascript: false,
   } });
+  let tempDir;
   try {
-    await printWindow.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
+    tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'typoras-pdf-'));
+    const tempFile = path.join(tempDir, 'document.html');
+    await fs.writeFile(tempFile, html, 'utf8');
+    await printWindow.loadFile(tempFile);
     const pdf = await printWindow.webContents.printToPDF({ printBackground: true, pageSize: 'A4', preferCSSPageSize: true });
     await fs.writeFile(result.filePath, pdf);
     return { path: result.filePath };
-  } finally { printWindow.destroy(); }
+  } finally {
+    try { if (!printWindow.isDestroyed()) printWindow.destroy(); }
+    finally { if (tempDir) await fs.rm(tempDir, { recursive: true, force: true }); }
+  }
 });
 
 handle('setDirty', value => {

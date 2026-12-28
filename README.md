@@ -6,7 +6,7 @@ TyporaS 是一个免费的本地 Markdown 编辑器，给已经习惯「写下�
 
 Typora 取消了左右分栏的预览窗：敲下 `##`，符号淡出，页面上留下一个标题。TyporaS 保留了这种手感，并补上日常写作里反复碰到的几件小事：一个窗口里同时打开多份文档、在文件夹里右键新建 Markdown、表格不用手数列分隔线、图片跟着文档走。
 
-当前版本 **0.2.5**，Windows 安装包约 114 MB。更完整的介绍见 [《好用的 md 文件编辑器——TyporaS 与 Typora》](https://mp.weixin.qq.com/s/1jjKHSqPY10NoKzDlmTSZA)。
+当前版本 **0.2.6**，Windows 安装包约 114 MB。更完整的介绍见 [《好用的 md 文件编辑器——TyporaS 与 Typora》](https://mp.weixin.qq.com/s/1jjKHSqPY10NoKzDlmTSZA)。
 
 ## 它是什么
 
@@ -16,7 +16,7 @@ TyporaS 不是 Typora 的插件、主题或破解版。它用 Electron 和 TOAST
 
 ## 安装
 
-1. 下载 [TyporaS-Setup-0.2.5-x64.exe](https://github.com/bujiashuo/TyporaS/releases/download/v0.2.5/TyporaS-Setup-0.2.5-x64.exe)。
+1. 下载 [TyporaS-Setup-0.2.6-x64.exe](https://github.com/bujiashuo/TyporaS/releases/download/v0.2.6/TyporaS-Setup-0.2.6-x64.exe)。
 2. 按中文安装向导选择位置。建议单独放一个目录，和已经安装的 Typora 分开。
 3. 从桌面或开始菜单打开。卸载走 Windows 的「应用」列表，本机草稿会保留。
 
@@ -104,7 +104,7 @@ TyporaS 不是 Typora 的插件、主题或破解版。它用 Electron 和 TOAST
 
 ## 和 Typora 的差别
 
-| 对比项 | Typora | TyporaS 0.2.5 |
+| 对比项 | Typora | TyporaS 0.2.6 |
 | --- | --- | --- |
 | 价格 | 付费授权 | 免费，无激活 |
 | 多文件 | 一个窗口一份文件 | 多标签，各自记住撤销和滚动位置 |

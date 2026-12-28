@@ -4,9 +4,9 @@
 
 ## 启动
 
-推荐双击 `../安装包/TyporaS-0.2.5/TyporaS-Setup-0.2.5-x64.exe`，按中文安装向导选择位置并安装。安装后可通过桌面或开始菜单打开，也可在 Windows 应用列表卸载；卸载保留本机草稿。
+推荐双击 `../安装包/TyporaS-0.2.6/TyporaS-Setup-0.2.6-x64.exe`，按中文安装向导选择位置并安装。安装后可通过桌面或开始菜单打开，也可在 Windows 应用列表卸载；卸载保留本机草稿。
 
-免安装版仍可直接运行 `../安装包/TyporaS-0.2.5/win-unpacked/TyporaS.exe`，需保留该目录内的配套文件。
+免安装版仍可直接运行 `../安装包/TyporaS-0.2.6/win-unpacked/TyporaS.exe`，需保留该目录内的配套文件。
 
 开发运行：双击 `启动TyporaS.cmd`，或执行：
 

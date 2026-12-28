@@ -1,6 +1,6 @@
 {
   "name": "typoras",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "private": true,
   "description": "Independent local Markdown desktop editor",
   "main": "main.cjs",

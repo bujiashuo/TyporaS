@@ -82,8 +82,8 @@ export function languageName(language) {
 
 export function diagramEngine(language) {
   const name = languageName(language);
-  if (name === 'mermaid') return 'mermaid';
   if (name === 'dot' || name === 'graphviz') return 'dot';
+  if (name === 'mermaid' || KIND[name]) return 'mermaid';
   return '';
 }
 

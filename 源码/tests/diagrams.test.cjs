@@ -20,4 +20,9 @@ test('recognizes flowchart and xychart-beta headings', async () => {
   assert.equal(diagramEngine('graphviz'), 'dot');
   assert.equal(isDiagramLanguage('dot'), true);
   assert.equal(isDiagramLanguage('javascript'), false);
+  for (const language of ['flowchart', 'graph TD', 'sequenceDiagram', 'classDiagram', 'stateDiagram-v2', 'erDiagram', 'gantt', 'pie', 'mindmap', 'timeline', 'gitGraph', 'xychart-beta', 'sankey-beta']) {
+    assert.equal(diagramEngine(language), 'mermaid', language);
+    assert.equal(isMermaidLanguage(language), true, language);
+  }
+  assert.equal(diagramEngine('javascript'), '');
 });

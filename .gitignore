@@ -8,9 +8,13 @@
 /安装包/*
 !/安装包/TyporaS-0.2.4/
 !/安装包/TyporaS-0.2.5/
+!/安装包/TyporaS-0.2.6/
 
 /安装包/TyporaS-0.2.4/*
 !/安装包/TyporaS-0.2.4/TyporaS-Setup-0.2.4-x64.exe
 
 /安装包/TyporaS-0.2.5/*
 !/安装包/TyporaS-0.2.5/版本记录.md
+
+/安装包/TyporaS-0.2.6/*
+!/安装包/TyporaS-0.2.6/版本记录.md

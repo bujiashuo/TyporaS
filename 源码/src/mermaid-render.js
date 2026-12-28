@@ -9,6 +9,10 @@ let chain = Promise.resolve();
 let appliedTheme = null;
 let sequence = 0;
 
+/** Keep measure + display on the same CJK-capable stack; editor typography must not win. */
+const DIAGRAM_FONT = "'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif";
+const DIAGRAM_FONT_SIZE = '16px';
+
 function themeName() {
   return document.body.classList.contains('theme-night') ? 'dark' : 'default';
 }
@@ -24,6 +28,14 @@ function loadApi() {
   return apiPromise;
 }
 
+function measureHost() {
+  const host = document.createElement('div');
+  host.className = 'mermaid-measure';
+  host.setAttribute('aria-hidden', 'true');
+  document.body.append(host);
+  return host;
+}
+
 async function ready() {
   const mermaid = await loadApi();
   const theme = themeName();
@@ -33,11 +45,19 @@ async function ready() {
       securityLevel: 'strict',
       suppressErrorRendering: true,
       logLevel: 'fatal',
-      fontFamily: "'Segoe UI', 'Microsoft YaHei', sans-serif",
+      fontFamily: DIAGRAM_FONT,
+      fontSize: DIAGRAM_FONT_SIZE,
       theme,
-      flowchart: { htmlLabels: false },
+      themeVariables: {
+        fontFamily: DIAGRAM_FONT,
+        fontSize: DIAGRAM_FONT_SIZE,
+      },
+      flowchart: { htmlLabels: true, wrappingWidth: 240 },
     });
     appliedTheme = theme;
+  }
+  if (document.fonts?.ready) {
+    try { await document.fonts.ready; } catch { /* ignore */ }
   }
   return mermaid;
 }
@@ -49,9 +69,9 @@ function brief(error) {
 }
 
 function placeSvg(canvas, svg) {
-  const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
-  const root = doc.documentElement;
-  if (!root || root.nodeName.toLowerCase() !== 'svg') throw new Error('没有得到图形');
+  const doc = new DOMParser().parseFromString(String(svg || ''), 'text/html');
+  const root = doc.querySelector('svg');
+  if (!root) throw new Error('没有得到图形');
   root.querySelectorAll('script').forEach(node => node.remove());
   canvas.replaceChildren(document.importNode(root, true));
 }
@@ -97,14 +117,18 @@ export function renderMermaid(source) {
     if (cache.has(key)) return cache.get(key);
     const mermaid = await ready();
     const id = `mmd${(sequence += 1).toString(36)}`;
+    const host = measureHost();
     try {
-      const result = await mermaid.render(id, text);
+      // Measure inside a host that mirrors display CSS, not under body 13px / editor 18px.
+      const result = await mermaid.render(id, text, host);
       const svg = result?.svg;
       if (!svg || /Syntax error/i.test(svg)) throw new Error('语法没有通过');
       if (themeName() === theme) cache.set(key, svg);
       return svg;
     } finally {
+      host.remove();
       document.getElementById(id)?.remove();
+      document.getElementById(`d${id}`)?.remove();
     }
   });
 }

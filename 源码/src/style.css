@@ -78,6 +78,14 @@ body.format-painting .toastui-editor-ww-container .ProseMirror{cursor:copy}
 .mermaid-error{margin:8px 0 0;color:#b42318;font-size:13px;white-space:pre-wrap}
 .theme-night .mermaid-error{color:#ffb4ab}
 .mermaid-canvas svg{display:block;max-width:100%;height:auto;margin:0 auto}
+/* 量框与显示必须同一套字号/行高；正文 ProseMirror 的 18px/1.85 !important 会把标签撑破 foreignObject。 */
+.mermaid-measure{position:absolute;left:-99999px;top:0;width:auto;height:auto;overflow:hidden;pointer-events:none;visibility:hidden;font:16px/1.5 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif}
+.mermaid-canvas,.mermaid-export,.mermaid-measure{font:16px/1.5 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif}
+.toastui-editor-contents .mermaid-canvas,.toastui-editor-contents .mermaid-export{font-size:16px!important;line-height:1.5!important;font-family:'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif!important}
+.mermaid-canvas foreignObject,.mermaid-export foreignObject,.mermaid-measure foreignObject{overflow:visible}
+.toastui-editor-contents .mermaid-canvas foreignObject,.toastui-editor-contents .mermaid-canvas foreignObject *,.toastui-editor-contents .mermaid-export foreignObject,.toastui-editor-contents .mermaid-export foreignObject *,.mermaid-measure foreignObject,.mermaid-measure foreignObject *{font-size:16px!important;line-height:1.5!important;font-family:'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif!important}
+.toastui-editor-contents .mermaid-canvas foreignObject p,.mermaid-export foreignObject p,.mermaid-measure foreignObject p{margin:0!important;color:inherit!important}
+.mermaid-canvas foreignObject div,.mermaid-export foreignObject div,.mermaid-measure foreignObject div{box-sizing:content-box;overflow-wrap:normal;word-break:normal}
 .mermaid-block:not(.mermaid-editing):not(.mermaid-invalid)>pre{position:absolute!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;border:0!important}
 .mermaid-block:not(.mermaid-editing) .mermaid-frame{cursor:pointer}
 body.theme-illusion .mermaid-frame{background:rgba(255,252,250,.86)}
